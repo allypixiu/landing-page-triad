@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRIAD — Social Media</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f5f0;
+    --pizza-orange: #FF4D00;
+    --pizza-yellow: #FFD600;
+    --pizza-pink: #FF2D78;
+    --arms-green: #2C3E2D;
+    --arms-steel: #8A9B8E;
+    --arms-fog: #B8C4B9;
+    --accent: #FF4D00;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── CURSOR ── */
+  body { cursor: none; }
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--pizza-orange);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform .15s ease, background .3s;
+    mix-blend-mode: difference;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(12px);
+    background: rgba(10,10,10,.6);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: .2em;
+    color: var(--white);
+  }
+  .logo span { color: var(--pizza-orange); }
+  nav a {
+    color: rgba(255,255,255,.5);
+    text-decoration: none;
+    font-size: .85rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: color .2s;
+    margin-left: 2.5rem;
+  }
+  nav a:hover { color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--black);
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .25em;
+    color: var(--pizza-orange);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp .8s .3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 8vw, 8rem);
+    line-height: .95;
+    letter-spacing: .05em;
+    opacity: 0;
+    animation: fadeUp .8s .5s forwards;
+  }
+  .hero-title .line2 { color: var(--pizza-orange); }
+  .hero-title .line3 { 
+    -webkit-text-stroke: 1px rgba(255,255,255,.3);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: 1rem;
+    color: rgba(255,255,255,.5);
+    line-height: 1.7;
+    max-width: 380px;
+    opacity: 0;
+    animation: fadeUp .8s .7s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp .8s .9s forwards;
+  }
+  .btn-primary {
+    background: var(--pizza-orange);
+    color: var(--black);
+    padding: .9rem 2.4rem;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: .9rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform .2s, background .2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { transform: translateY(-3px); background: var(--pizza-yellow); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--white);
+    padding: .9rem 2.4rem;
+    border: 1px solid rgba(255,255,255,.2);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: .9rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    cursor: none;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color .2s, transform .2s;
+  }
+  .btn-secondary:hover { border-color: var(--white); transform: translateY(-3px); }
+
+  /* hero right: split visual */
+  .hero-right {
+    position: relative; overflow: hidden;
+  }
+  .hero-right-top {
+    height: 50%;
+    background: linear-gradient(135deg, #FF4D00 0%, #FF2D78 50%, #FFD600 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-right-top::after {
+    content: '🍕';
+    font-size: 8rem;
+    opacity: .15;
+    position: absolute; right: -1rem; bottom: -1rem;
+    filter: blur(2px);
+    animation: float 4s ease-in-out infinite;
+  }
+  .pizza-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(0,0,0,.15);
+    letter-spacing: .1em;
+    text-align: center;
+    line-height: 1;
+    padding: 1rem;
+  }
+
+  .hero-right-bottom {
+    height: 50%;
+    background: linear-gradient(135deg, var(--arms-green) 0%, #1a2a1b 60%, #0d1a0e 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-right-bottom::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 30px, rgba(140,165,140,.04) 30px, rgba(140,165,140,.04) 31px),
+      repeating-linear-gradient(90deg, transparent, transparent 30px, rgba(140,165,140,.04) 30px, rgba(140,165,140,.04) 31px);
+  }
+  .arms-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,.07);
+    letter-spacing: .1em;
+    text-align: center;
+    line-height: 1;
+    padding: 1rem;
+  }
+
+  .hero-divider {
+    position: absolute; left: 0; top: 50%; width: 100%; height: 2px;
+    background: var(--black); z-index: 3;
+    transform: translateY(-50%);
+  }
+  .hero-divider::before {
+    content: 'TRIAD';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: .9rem;
+    letter-spacing: .5em;
+    background: var(--black);
+    color: rgba(255,255,255,.2);
+    position: absolute; left: 50%; transform: translateX(-50%);
+    padding: .3rem 1rem;
+    top: -1rem;
+  }
+
+  /* ── STATS ── */
+  #stats {
+    padding: 5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,.05);
+    border-top: 1px solid rgba(255,255,255,.05);
+    border-bottom: 1px solid rgba(255,255,255,.05);
+  }
+  .stat {
+    background: var(--black);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: background .3s;
+  }
+  .stat:hover { background: #111; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--pizza-orange);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: .75rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-top: .5rem;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 7rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    color: var(--pizza-orange);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 1;
+    margin-bottom: 4rem;
+  }
+  .section-title em {
+    font-style: normal;
+    -webkit-text-stroke: 1px rgba(255,255,255,.3);
+    color: transparent;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    border: 1px solid rgba(255,255,255,.07);
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s;
+    background: #0d0d0d;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .service-card.pizza::before { background: linear-gradient(135deg, rgba(255,77,0,.1), rgba(255,45,120,.05)); }
+  .service-card.arms::before  { background: linear-gradient(135deg, rgba(44,62,45,.3), rgba(26,42,27,.1)); }
+  .service-card.both::before  { background: linear-gradient(135deg, rgba(255,214,0,.05), rgba(138,155,142,.05)); }
+
+  .service-card:hover { border-color: rgba(255,255,255,.2); transform: translateY(-6px); }
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+  }
+  .service-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: .05em;
+    margin-bottom: .75rem;
+  }
+  .service-card.pizza .service-name { color: var(--pizza-orange); }
+  .service-card.arms .service-name  { color: var(--arms-fog); }
+  .service-card.both .service-name  { color: var(--pizza-yellow); }
+
+  .service-desc {
+    font-size: .9rem;
+    color: rgba(255,255,255,.45);
+    line-height: 1.7;
+  }
+  .service-tag {
+    display: inline-block;
+    margin-top: 1.5rem;
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .15em;
+    padding: .3rem .8rem;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .service-card.pizza .service-tag { background: rgba(255,77,0,.15); color: var(--pizza-orange); }
+  .service-card.arms .service-tag  { background: rgba(44,62,45,.4); color: var(--arms-fog); }
+  .service-card.both .service-tag  { background: rgba(255,214,0,.1); color: var(--pizza-yellow); }
+
+  /* ── NICHOS ── */
+  #nichos {
+    padding: 7rem 0;
+    overflow: hidden;
+  }
+  .nichos-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 4rem;
+  }
+  .nichos-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 4rem;
+  }
+
+  .nicho-pizza {
+    background: linear-gradient(145deg, #1a0800, #0a0a0a);
+    padding: 4rem 3rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(255,77,0,.15);
+  }
+  .nicho-pizza::after {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,77,0,.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .nicho-arms {
+    background: linear-gradient(145deg, #0d1a0e, #0a0a0a);
+    padding: 4rem 3rem;
+    position: relative; overflow: hidden;
+    border: 1px solid rgba(44,62,45,.4);
+  }
+  .nicho-arms::after {
+    content: '';
+    position: absolute;
+    top: -50%; left: -20%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(44,62,45,.4) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .nicho-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+    padding: .4rem 1rem;
+    border-radius: 2px;
+    display: inline-block;
+    margin-bottom: 2rem;
+  }
+  .nicho-pizza .nicho-badge { background: rgba(255,77,0,.2); color: var(--pizza-orange); border: 1px solid rgba(255,77,0,.3); }
+  .nicho-arms .nicho-badge  { background: rgba(44,62,45,.4); color: var(--arms-fog); border: 1px solid rgba(140,165,140,.2); }
+
+  .nicho-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .nicho-pizza .nicho-title { color: var(--pizza-orange); }
+  .nicho-arms .nicho-title  { color: var(--arms-fog); }
+
+  .nicho-list {
+    list-style: none;
+    display: flex; flex-direction: column; gap: .8rem;
+  }
+  .nicho-list li {
+    font-size: .9rem;
+    color: rgba(255,255,255,.55);
+    display: flex; align-items: center; gap: .75rem;
+    line-height: 1.5;
+  }
+  .nicho-list li::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .nicho-pizza .nicho-list li::before { background: var(--pizza-orange); }
+  .nicho-arms .nicho-list li::before  { background: var(--arms-steel); }
+
+  /* ── PRICING ── */
+  #pricing {
+    padding: 7rem 4rem;
+    max-width: 1300px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .price-card {
+    max-width: 560px;
+    margin: 4rem auto 0;
+    border: 1px solid rgba(255,255,255,.1);
+    position: relative;
+    overflow: hidden;
+    background: #0d0d0d;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--pizza-orange), var(--pizza-pink), var(--pizza-yellow));
+  }
+  .price-top {
+    padding: 3rem 3rem 2rem;
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  .price-plan {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .3em;
+    color: var(--pizza-orange);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .price-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 6rem;
+    line-height: 1;
+    color: var(--white);
+  }
+  .price-value span {
+    font-size: 2rem;
+    color: rgba(255,255,255,.4);
+    vertical-align: top;
+    margin-top: .8rem;
+    display: inline-block;
+  }
+  .price-period {
+    font-size: .85rem;
+    color: rgba(255,255,255,.35);
+    margin-top: .5rem;
+    letter-spacing: .05em;
+  }
+  .price-bottom {
+    padding: 2.5rem 3rem 3rem;
+  }
+  .price-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 1rem;
+    text-align: left;
+    margin-bottom: 2.5rem;
+  }
+  .price-features li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    font-size: .9rem;
+    color: rgba(255,255,255,.6);
+    line-height: 1.5;
+  }
+  .price-features li .check {
+    color: var(--pizza-orange);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: .1rem;
+  }
+  .price-note {
+    font-size: .75rem;
+    color: rgba(255,255,255,.25);
+    letter-spacing: .05em;
+    margin-top: 1.5rem;
+  }
+
+  /* ── PROCESS ── */
+  #process {
+    padding: 7rem 4rem;
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,.04);
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .process-inner {
+    max-width: 1300px; margin: 0 auto;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 2rem; left: 2rem; right: 2rem; height: 1px;
+    background: linear-gradient(90deg, var(--pizza-orange), var(--pizza-pink), var(--arms-steel), var(--arms-green));
+    opacity: .3;
+  }
+  .step {
+    position: relative; padding-top: 4rem;
+  }
+  .step-num {
+    position: absolute; top: 0; left: 0;
+    width: 4rem; height: 4rem;
+    background: var(--black);
+    border: 1px solid rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--pizza-orange);
+  }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: .05em;
+    margin-bottom: .75rem;
+  }
+  .step-desc {
+    font-size: .85rem;
+    color: rgba(255,255,255,.4);
+    line-height: 1.7;
+  }
+
+  /* ── CTA FINAL ── */
+  #cta {
+    padding: 8rem 4rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  #cta::before {
+    content: 'TRIAD';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 25vw;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    color: rgba(255,255,255,.02);
+    letter-spacing: .1em;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+  }
+  .cta-title span { color: var(--pizza-orange); }
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 3rem;
+    max-width: 480px;
+    margin-left: auto; margin-right: auto;
+    line-height: 1.7;
+  }
+  .cta-contact {
+    display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .contact-item {
+    font-family: 'Space Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .15em;
+    color: rgba(255,255,255,.3);
+    text-transform: uppercase;
+  }
+  .contact-item a { color: var(--pizza-orange); text-decoration: none; }
+  .contact-item a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid rgba(255,255,255,.05);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: .2em;
+  }
+  .footer-logo span { color: var(--pizza-orange); }
+  footer p {
+    font-size: .75rem;
+    color: rgba(255,255,255,.2);
+    letter-spacing: .05em;
+  }
+
+  /* ── SOBRE ── */
+  #sobre {
+    padding: 7rem 4rem;
+    background: #080808;
+    border-top: 1px solid rgba(255,255,255,.04);
+    border-bottom: 1px solid rgba(255,255,255,.04);
+  }
+  .sobre-inner {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .sobre-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #1a1a1a, #111);
+    border: 1px solid rgba(255,255,255,.07);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .sobre-avatar::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,77,0,.08) 0%, rgba(44,62,45,.15) 100%);
+  }
+  .sobre-avatar-placeholder {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,.06);
+    letter-spacing: .1em;
+    position: relative; z-index: 1;
+  }
+  .sobre-accent {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pizza-orange), var(--pizza-pink));
+  }
+  .sobre-nome {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .sobre-nome span { color: var(--pizza-orange); }
+  .sobre-cargo {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .25em;
+    color: rgba(255,255,255,.35);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .sobre-bio {
+    font-size: 1rem;
+    color: rgba(255,255,255,.55);
+    line-height: 1.85;
+    margin-bottom: 2.5rem;
+  }
+  .sobre-bio strong { color: var(--white); font-weight: 500; }
+  .tools-grid { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .tool-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    padding: .5rem 1rem;
+    border: 1px solid rgba(255,255,255,.1);
+    color: rgba(255,255,255,.5);
+    text-transform: uppercase;
+    transition: border-color .2s, color .2s;
+  }
+  .tool-tag:hover { border-color: var(--pizza-orange); color: var(--pizza-orange); }
+
+  /* ── WHATSAPP FLUTUANTE ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    width: 56px; height: 56px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 999;
+    box-shadow: 0 4px 20px rgba(37,211,102,.4);
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+    animation: pulseWpp 2.5s ease-in-out infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,.6); }
+  .whatsapp-float svg { width: 28px; height: 28px; fill: white; }
+  @keyframes pulseWpp {
+    0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,.4); }
+    50%       { box-shadow: 0 4px 32px rgba(37,211,102,.7); }
+  }
+
+  @media (max-width: 900px) {
+    #sobre { padding: 5rem 2rem; }
+    .sobre-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%       { transform: translateY(-15px) rotate(5deg); }
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    nav .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 3rem; }
+    .hero-right { height: 40vh; }
+    #stats { grid-template-columns: repeat(2, 1fr); padding: 3rem 2rem; }
+    #services { padding: 5rem 2rem; }
+    .services-grid { grid-template-columns: 1fr; }
+    .nichos-split { grid-template-columns: 1fr; }
+    #pricing { padding: 5rem 2rem; }
+    #process { padding: 5rem 2rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    #cta { padding: 5rem 2rem; }
+    footer { flex-direction: column; text-align: center; padding: 2rem; }
+    .hero-right-top, .hero-right-bottom { height: 50%; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TRI<span>A</span>D</div>
+  <div class="nav-links">
+    <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Serviços</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('nichos').scrollIntoView({behavior:'smooth'})">Nichos</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">Planos</a>
+    <a href="javascript:void(0)" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Contato</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">// Gestão de Social Media</p>
+    <h1 class="hero-title">
+      SEU<br>
+      <span class="line2">CONTEÚDO</span><br>
+      <span class="line3">DOMINANTE</span>
+    </h1>
+    <p class="hero-sub">Criação, gestão e estratégia de redes sociais para marcas que não passam despercebidas. Do feed ao resultado.</p>
+    <div class="hero-cta">
+      <a href="javascript:void(0)" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})" class="btn-primary">Ver Planos</a>
+      <a href="javascript:void(0)" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})" class="btn-secondary">Serviços</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-top">
+      <div class="pizza-text">PIZZA<br>FIRE<br>FLAVOR</div>
+    </div>
+    <div class="hero-right-bottom">
+      <div class="arms-text">TACTICAL<br>PRECISION<br>BRAND</div>
+    </div>
+    <div class="hero-divider"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stat reveal">
+    <div class="stat-num">2</div>
+    <div class="stat-label">Nichos Ativos</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Serviços Inclusos</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">30</div>
+    <div class="stat-label">Dias de Ciclo</div>
+  </div>
+  <div class="stat reveal">
+    <div class="stat-num">600</div>
+    <div class="stat-label">Reais / Mês</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <p class="section-label reveal">// O que você leva</p>
+  <h2 class="section-title reveal">AQUISIÇÕES <em>DE</em><br>SERVIÇO</h2>
+
+  <div class="services-grid">
+    <div class="service-card pizza reveal">
+      <span class="service-icon">🗓️</span>
+      <div class="service-name">Feed + Stories + Reels</div>
+      <p class="service-desc">Publicações estratégicas para Feed, Stories interativos e Reels com roteiro e edição — frequência definida em contrato.</p>
+      <span class="service-tag">Conteúdo Visual</span>
+    </div>
+
+    <div class="service-card arms reveal">
+      <span class="service-icon">📊</span>
+      <div class="service-name">Gestão Completa</div>
+      <p class="service-desc">Agendamento, monitoramento, resposta a comentários e relatório mensal de desempenho com métricas reais.</p>
+      <span class="service-tag">Operação Total</span>
+    </div>
+
+    <div class="service-card both reveal">
+      <span class="service-icon">✍️</span>
+      <div class="service-name">Design + Copywriting</div>
+      <p class="service-desc">Identidade visual consistente e textos que vendem — legendas, CTAs e roteiros alinhados com a personalidade da marca.</p>
+      <span class="service-tag">Criação</span>
+    </div>
+
+    <div class="service-card pizza reveal">
+      <span class="service-icon">🎯</span>
+      <div class="service-name">Estratégia de Conteúdo</div>
+      <p class="service-desc">Calendário editorial mensal com temas, datas comemorativas e campanhas específicas para o nicho do cliente.</p>
+      <span class="service-tag">Planejamento</span>
+    </div>
+
+    <div class="service-card arms reveal">
+      <span class="service-icon">📈</span>
+      <div class="service-name">Relatório de Resultados</div>
+      <p class="service-desc">Análise mensal de alcance, engajamento e crescimento com recomendações de ajuste para o próximo ciclo.</p>
+      <span class="service-tag">Análise</span>
+    </div>
+
+    <div class="service-card both reveal">
+      <span class="service-icon">💬</span>
+      <div class="service-name">Atendimento & Suporte</div>
+      <p class="service-desc">Canal de comunicação direto para ajustes, aprovações e dúvidas — resposta ágil durante o horário comercial.</p>
+      <span class="service-tag">Suporte</span>
+    </div>
+  </div>
+</section>
+
+<!-- NICHOS -->
+<section id="nichos">
+  <div class="nichos-inner">
+    <p class="section-label reveal">// Especialidade</p>
+    <h2 class="section-title reveal">NICHOS QUE<br><em>DOMINAMOS</em></h2>
+  </div>
+  <div class="nichos-split">
+    <div class="nicho-pizza reveal">
+      <span class="nicho-badge">🍕 Alimentação</span>
+      <h3 class="nicho-title">PIZZARIA &<br>GASTRONOMIA</h3>
+      <ul class="nicho-list">
+        <li>Fotos e vídeos com tratamento de cor vibrante e apetitoso</li>
+        <li>Reels de processo — da massa ao forno — que viralizam</li>
+        <li>Promoções de quinta e fim de semana com design impactante</li>
+        <li>Stories interativos: enquetes, contagem regressiva, cardápio</li>
+        <li>Identidade visual consistente com a paleta e personalidade da loja</li>
+        <li>Copy que provoca fome e gera cliques no delivery</li>
+      </ul>
+    </div>
+    <div class="nicho-arms reveal">
+      <span class="nicho-badge">🔫 Armamento</span>
+      <h3 class="nicho-title">LOJA DE<br>ARMAS</h3>
+      <ul class="nicho-list">
+        <li>Estética tática — cores frias, monocromático e atmosfera de selva</li>
+        <li>Conteúdo dentro das normas do Instagram para esse segmento</li>
+        <li>Posts educativos sobre legislação, manutenção e segurança</li>
+        <li>Posicionamento de autoridade no mercado regional</li>
+        <li>Reels institucionais com trilha e edição cinematográfica</li>
+        <li>Feed coeso que transmite profissionalismo e credibilidade</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-left reveal">
+      <div class="sobre-avatar">
+        <span class="sobre-avatar-placeholder">AS</span>
+        <div class="sobre-accent"></div>
+      </div>
+    </div>
+    <div class="sobre-right">
+      <p class="section-label reveal">// Quem está por trás</p>
+      <h2 class="sobre-nome reveal">ÁLLYPHI<br><span>SANDER</span></h2>
+      <p class="sobre-cargo reveal">Social Media Manager · Porto Velho, RO</p>
+      <p class="sobre-bio reveal">
+        Sou <strong>Állyphi Sander</strong>, criador da TRIAD e responsável por cada entrega do projeto. 
+        Trabalho com <strong>produção de conteúdo visual e gestão de redes sociais</strong> com foco em marcas que querem presença real — não só likes.<br><br>
+        Domino todo o fluxo de criação: do planejamento estratégico à edição final. 
+        Uso as ferramentas certas pra cada etapa — design, vídeo, copy — e entrego um conteúdo que <strong>conversa de verdade com o público do seu nicho</strong>.<br><br>
+        Estou começando minha trajetória com intenção: cada cliente é tratado com atenção total, sem terceirização, sem enrolação.
+      </p>
+      <div class="tools-grid reveal">
+        <span class="tool-tag">Adobe Premiere Pro</span>
+        <span class="tool-tag">Canva</span>
+        <span class="tool-tag">Affinity</span>
+        <span class="tool-tag">CapCut</span>
+        <span class="tool-tag">Estratégia de Conteúdo</span>
+        <span class="tool-tag">Copywriting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <p class="section-label reveal">// Investimento</p>
+  <h2 class="section-title reveal">PLANO <em>ÚNICO</em></h2>
+
+  <div class="price-card reveal">
+    <div class="price-top">
+      <p class="price-plan">// Gestão Completa Mensal</p>
+      <div class="price-value"><span>R$</span>600</div>
+      <p class="price-period">por mês · renovação mensal</p>
+    </div>
+    <div class="price-bottom">
+      <ul class="price-features">
+        <li><span class="check">✦</span> Criação de Feed, Stories e Reels mensais</li>
+        <li><span class="check">✦</span> Gestão completa com agendamento e monitoramento</li>
+        <li><span class="check">✦</span> Design personalizado + copywriting das legendas</li>
+        <li><span class="check">✦</span> Estratégia e calendário editorial mensal</li>
+        <li><span class="check">✦</span> Relatório de desempenho ao fim do ciclo</li>
+        <li><span class="check">✦</span> Suporte direto para aprovações e ajustes</li>
+      </ul>
+      <a href="https://wa.me/5569992042343" class="btn-primary" style="width:100%;text-align:center;display:block;">Quero Contratar</a>
+      <p class="price-note">Contrato mensal · sem fidelidade mínima obrigatória</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="process-inner">
+    <p class="section-label reveal">// Como funciona</p>
+    <h2 class="section-title reveal">PROCESSO DE<br><em>TRABALHO</em></h2>
+    <div class="process-steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3 class="step-title">Briefing</h3>
+        <p class="step-desc">Entendemos a marca, o público-alvo, o tom de voz e os objetivos do mês.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3 class="step-title">Planejamento</h3>
+        <p class="step-desc">Montamos o calendário editorial com datas, temas e formatos aprovados por você.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3 class="step-title">Produção</h3>
+        <p class="step-desc">Criamos os conteúdos — design, copy e edição — e enviamos para aprovação antes de publicar.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3 class="step-title">Resultado</h3>
+        <p class="step-desc">Publicamos, monitoramos, respondemos e entregamos o relatório no final do ciclo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="cta">
+  <div class="cta-inner">
+    <p class="section-label reveal">// Próximo passo</p>
+    <h2 class="cta-title reveal">PRONTO PRA<br><span>CRESCER?</span></h2>
+    <p class="cta-sub reveal">Entre em contato agora e comece seu primeiro mês com a TRIAD. Sem enrolação.</p>
+    <a href="https://wa.me/5569992042343" class="btn-primary reveal" style="font-size:1rem;padding:1.1rem 3rem;">Falar no WhatsApp</a>
+    <div class="cta-contact reveal">
+      <span class="contact-item">WhatsApp: <a href="https://wa.me/5569992042343">(69) 99204-2343</a></span>
+      <span class="contact-item">E-mail: <a href="mailto:sanderallyphi@gmail.com">sanderallyphi@gmail.com</a></span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TRI<span>A</span>D</div>
+  <p>© 2025 TRIAD Social Media · Todos os direitos reservados</p>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="https://wa.me/5569992042343" class="whatsapp-float" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX - 6 + 'px';
+    cursor.style.top  = e.clientY - 6 + 'px';
+  });
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'scale(3)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'scale(1)'; });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
